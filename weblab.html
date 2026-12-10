@@ -1,0 +1,779 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Website - Resume and Bio-data</title>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<style>
+
+/* Basic styling */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background-color: #f5f5f5;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Header */
+
+header {
+    background-color: #24364b;
+    color: white;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h2 {
+    font-size: 23px;
+    font-weight: 600;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+nav a:hover,
+nav a.active {
+    color: #f0c674;
+    border-bottom: 2px solid #f0c674;
+    padding-bottom: 5px;
+}
+
+/* Page settings */
+
+.page {
+    display: none;
+    min-height: 75vh;
+}
+
+#home {
+    display: block;
+}
+
+/* Home page */
+
+.home-content {
+    width: 85%;
+    margin: 65px auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+}
+
+.intro {
+    max-width: 650px;
+}
+
+.intro h1 {
+    font-size: 36px;
+    color: #24364b;
+    margin-bottom: 12px;
+}
+
+.intro h3 {
+    font-size: 19px;
+    color: #777;
+    font-weight: normal;
+    margin-bottom: 18px;
+}
+
+.intro p {
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.profile {
+    width: 190px;
+    height: 220px;
+    border: 2px solid #24364b;
+    background: #e8edf2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #24364b;
+    font-size: 19px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.button {
+    background: #24364b;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    text-decoration: none;
+    display: inline-block;
+    margin-right: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.button:hover {
+    background: #405c78;
+}
+
+/* About section */
+
+.about {
+    background: white;
+    padding: 40px 8%;
+    margin-top: 40px;
+    border-top: 1px solid #ddd;
+}
+
+.about h2 {
+    color: #24364b;
+    margin-bottom: 15px;
+    font-size: 25px;
+}
+
+.about p {
+    max-width: 950px;
+    color: #555;
+}
+
+/* Common page container */
+
+.container {
+    width: 85%;
+    max-width: 1050px;
+    margin: 40px auto;
+}
+
+.container > h1 {
+    text-align: center;
+    color: #24364b;
+    font-size: 29px;
+    margin-bottom: 30px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #24364b;
+}
+
+/* Content sections */
+
+.section {
+    background: white;
+    padding: 22px 25px;
+    margin-bottom: 22px;
+    border: 1px solid #ddd;
+}
+
+.section h2 {
+    color: #24364b;
+    font-size: 20px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 8px;
+}
+
+.section p {
+    margin: 7px 0;
+}
+
+/* Resume table */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 11px;
+    text-align: left;
+    font-size: 14px;
+}
+
+th {
+    background: #e9edf2;
+    color: #24364b;
+}
+
+tr:nth-child(even) {
+    background: #fafafa;
+}
+
+/* Lists */
+
+.section ul {
+    padding-left: 25px;
+}
+
+.section li {
+    margin-bottom: 6px;
+}
+
+/* Bio-data */
+
+.biodata-table td:first-child {
+    width: 35%;
+    font-weight: bold;
+    color: #24364b;
+}
+
+/* Contact */
+
+.contact-details {
+    max-width: 650px;
+    margin: auto;
+}
+
+.contact-details p {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+/* Footer */
+
+footer {
+    background: #24364b;
+    color: white;
+    text-align: center;
+    padding: 17px;
+    margin-top: 40px;
+    font-size: 14px;
+}
+
+/* Responsive design */
+
+@media(max-width: 700px) {
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 7px;
+    }
+
+    .home-content {
+        flex-direction: column-reverse;
+        text-align: center;
+        margin: 35px auto;
+    }
+
+    .intro h1 {
+        font-size: 28px;
+    }
+
+    .container {
+        width: 94%;
+    }
+
+    .section {
+        padding: 15px;
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 450px;
+    }
+}
+
+/* Print styling */
+
+@media print {
+
+    header, footer, .button {
+        display: none !important;
+    }
+
+    body {
+        background: white;
+    }
+
+    .page {
+        display: none !important;
+    }
+
+    .page.printing {
+        display: block !important;
+    }
+
+    .section {
+        border: none;
+        padding: 12px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Navigation bar -->
+
+<header>
+
+    <h2>My Personal Website</h2>
+
+    <nav>
+        <a class="active" data-page="home">Home</a>
+        <a data-page="resume">Resume</a>
+        <a data-page="biodata">Bio-data</a>
+        <a data-page="contact">Contact</a>
+    </nav>
+
+</header>
+
+
+<!-- HOME PAGE -->
+
+<div id="home" class="page">
+
+    <div class="home-content">
+
+        <div class="intro">
+
+            <h1>Welcome to My Website</h1>
+
+            <h3>Hello, I am Tejas Shetti</h3>
+
+            <p>
+                I am a student interested in computer science
+                and technology. I like learning new programming
+                languages and developing simple applications.
+                This website provides information about my
+                educational background, skills and personal details.
+            </p>
+
+            <button class="button"
+                    onclick="showPage('resume')">
+                View My Resume
+            </button>
+
+            <button class="button"
+                    onclick="showPage('biodata')">
+                View Bio-data
+            </button>
+
+        </div>
+
+        <div class="profile">
+            <div>
+                <p>YOUR</p>
+                <p>PHOTO</p>
+            </div>
+        </div>
+
+    </div>
+
+
+    <section class="about">
+
+        <h2>About Me</h2>
+
+        <p>
+            My name is Tejas Shetti. I am currently pursuing
+            my degree at Canara Engineering College. I am interested in
+            programming, web development and computer technology.
+            I believe in improving my knowledge through
+            practical learning and teamwork.
+        </p>
+
+    </section>
+
+</div>
+
+
+<!-- RESUME PAGE -->
+
+<div id="resume" class="page">
+
+    <div class="container">
+
+        <h1>RESUME</h1>
+
+        <section class="section">
+
+            <h2>Personal Information</h2>
+
+            <p><b>Name:</b>Tejas Shetti</p>
+            <p><b>Email:</b>tejasshetti@gmail.com</p>
+            <p><b>Mobile:</b> +91 100000000</p>
+            <p><b>Location:</b>Ankola, Karnataka</p>
+
+        </section>
+
+
+        <section class="section">
+
+            <h2>Career Objective</h2>
+
+            <p>
+                To work in a challenging environment where
+                I can use my knowledge and skills effectively.
+                I wish to gain practical experience, improve
+                my technical abilities and contribute to
+                the growth of the organization.
+            </p>
+
+        </section>
+
+
+        <section class="section">
+
+            <h2>Educational Qualification</h2>
+
+            <table>
+
+                <tr>
+                    <th>Course</th>
+                    <th>CSE</th>
+                    <th>2026</th>
+                    <th>7.5</th>
+                </tr>
+
+                <tr>
+                    <td>Degree</td>
+                    <td>Canara Engineering College</td>
+                    <td>2026</td>
+                    <td>75</td>
+                </tr>
+
+                <tr>
+                    <td>PUC</td>
+                    <td>Premier</td>
+                    <td>2023</td>
+                    <td>85</td>
+                </tr>
+
+                <tr>
+                    <td>SSLC</td>
+                    <td>Nirmala Hridaya</td>
+                    <td>2021</td>
+                    <td>84</td>
+                </tr>
+
+            </table>
+
+        </section>
+
+
+        <section class="section">
+
+            <h2>Technical Skills</h2>
+
+            <ul>
+                <li>HTML and CSS</li>
+                <li>JavaScript</li>
+                <li>Java Programming</li>
+                <li>SQL and Database Management</li>
+            </ul>
+
+        </section>
+
+
+        <section class="section">
+
+            <h2>Academic Project</h2>
+
+            <p>
+                <b>Personal Website Development</b>
+            </p>
+
+            <p>
+                Created a personal website using HTML,
+                CSS and JavaScript to display resume,
+                bio-data and contact information.
+            </p>
+
+        </section>
+
+
+        <section class="section">
+
+            <h2>Strengths</h2>
+
+            <ul>
+                <li>Quick learner</li>
+                <li>Good communication</li>
+                <li>Teamwork</li>
+                <li>Problem-solving ability</li>
+            </ul>
+
+        </section>
+
+
+        <section class="section">
+
+            <h2>Declaration</h2>
+
+            <p>
+                I hereby declare that the above information
+                is true and correct to the best of my knowledge.
+            </p>
+
+            <br>
+
+            <p><b>Place:</b>Ankola</p>
+            <p><b>Date:</b> 03/06/2006</p>
+            <br>
+            <p><b>Signature:</b>Tejas Shetti</p>
+
+        </section>
+
+        <button class="button"
+                onclick="printPage('resume')">
+            Print Resume
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- BIO-DATA PAGE -->
+
+<div id="biodata" class="page">
+
+    <div class="container">
+
+        <h1>BIO-DATA</h1>
+
+        <section class="section">
+
+            <h2>Personal Details</h2>
+
+            <table class="biodata-table">
+
+                <tr>
+                    <td>Full Name</td>
+                    <td>Tejas Aravind Shetti</td>
+                </tr>
+
+                <tr>
+                    <td>Date of Birth</td>
+                    <td>03/06/2006</td>
+                </tr>
+
+                <tr>
+                    <td>Gender</td>
+                    <td>Male</td>
+                </tr>
+
+                <tr>
+                    <td>Nationality</td>
+                    <td>Indian</td>
+                </tr>
+
+                <tr>
+                    <td>Marital Status</td>
+                    <td>No</td>
+                </tr>
+
+                <tr>
+                    <td>Languages Known</td>
+                    <td>English, Kannada, Hindi</td>
+                </tr>
+
+                <tr>
+                    <td>Address</td>
+                    <td>Ankola, Karnataka</td>
+                </tr>
+
+                <tr>
+                    <td>Email</td>
+                    <td>tejasshetti03@gmail.com</td>
+                </tr>
+
+                <tr>
+                    <td>Phone Number</td>
+                    <td>+91 1000000000</td>
+                </tr>
+
+            </table>
+
+        </section>
+
+
+        <section class="section">
+
+            <h2>Family Information</h2>
+
+            <p><b>Father's Name:</b>Aravind Shetti</p>
+
+            <p><b>Mother's Name:</b>Neha Shetti</p>
+
+        </section>
+
+
+        <section class="section">
+
+            <h2>Educational Details</h2>
+
+            <p><b>Qualification:</b>B.E</p>
+
+            <p><b>College:</b>Canara Engineering College</p>
+
+            <p><b>Specialization:</b>CSE</p>
+
+        </section>
+
+
+        <section class="section">
+
+            <h2>Hobbies and Interests</h2>
+
+            <ul>
+                <li>Reading books</li>
+                <li>Listening to music</li>
+                <li>Playing sports</li>
+                <li>Learning new technologies</li>
+            </ul>
+
+        </section>
+
+
+        <section class="section">
+
+            <h2>Declaration</h2>
+
+            <p>
+                I hereby declare that the information
+                furnished above is true and correct
+                to the best of my knowledge and belief.
+            </p>
+
+            <br>
+
+            <p><b>Place:</b>Ankola</p>
+
+            <p><b>Date:</b> 03/06/2006</p>
+
+            <br>
+
+            <p><b>Signature:</b>Tejas Shetti</p>
+
+        </section>
+
+        <button class="button"
+                onclick="printPage('biodata')">
+            Print Bio-data
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- CONTACT PAGE -->
+
+<div id="contact" class="page">
+
+    <div class="container">
+
+        <h1>CONTACT INFORMATION</h1>
+
+        <section class="section contact-details">
+
+            <h2>Get in Touch</h2>
+
+            <p><b>Name:</b>Tejas Shetti</p>
+
+            <p><b>Email:</b>tejasshetti03@gmail.com</p>
+
+            <p><b>Phone:</b> +91 1000000000</p>
+
+            <p><b>Address:</b>Ankola, Karnataka</p>
+
+            <p><b>LinkedIn:</b>Tejas Shetti</p>
+
+        </section>
+
+    </div>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        Copyright &copy; 2026 Your Name.
+        All Rights Reserved.
+    </p>
+
+</footer>
+
+
+<!-- JAVASCRIPT AND JQUERY -->
+
+<script>
+
+// Function to display different pages
+
+function showPage(pageId) {
+
+    $(".page").hide();
+
+    $("#" + pageId).fadeIn(300);
+
+    $("nav a").removeClass("active");
+
+    $('nav a[data-page="' + pageId + '"]')
+        .addClass("active");
+
+    window.scrollTo(0, 0);
+
+}
+
+
+// Navigation using jQuery
+
+$(document).ready(function() {
+
+    $("nav a").click(function() {
+
+        let selectedPage = $(this).attr("data-page");
+
+        showPage(selectedPage);
+
+    });
+
+});
+
+
+// Print selected page
+
+function printPage(pageId) {
+
+    $(".page").removeClass("printing");
+
+    $("#" + pageId).addClass("printing");
+
+    window.print();
+
+    $("#" + pageId).removeClass("printing");
+
+}
+
+</script>
+
+</body>
+</html>
